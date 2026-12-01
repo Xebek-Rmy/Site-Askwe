@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AskWe — L'intelligence collective de votre entreprise</title>
+  <meta name="description" content="AskWe connecte instantanément les collaborateurs avec les collègues compétents et disponibles. Fini les recherches interminables." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-noise"></div>
+    <canvas id="particleCanvas"></canvas>
+  </div>
+
+  <!-- ═══ NAV ═══ -->
+  <header class="nav" id="nav" role="banner">
+    <div class="nav-inner">
+      <a href="#" class="logo" aria-label="AskWe — Accueil">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 1.5C4.86 1.5 1.5 4.86 1.5 9s3.36 7.5 7.5 7.5 7.5-3.36 7.5-7.5S13.14 1.5 9 1.5z" fill="white" opacity=".2"/>
+            <path d="M7 8c0-1.1.9-2 2-2s2 .9 2 2c0 .87-.56 1.6-1.33 1.88V13" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="9" cy="14.5" r=".9" fill="white"/>
+          </svg>
+        </div>
+        <span class="logo-text">AskWe</span>
+      </a>
+
+      <nav class="nav-links" role="navigation" aria-label="Navigation principale">
+        <a href="#probleme" class="nav-link">Problème</a>
+        <a href="#solution" class="nav-link">Solution</a>
+        <a href="#features" class="nav-link">Fonctionnalités</a>
+        <a href="#mobile" class="nav-link">Mobile</a>
+        <a href="#securite" class="nav-link">Sécurité</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn-nav">Demander une démo</a>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Navigation mobile" aria-hidden="true">
+      <a href="#probleme" class="nav-link">Problème</a>
+      <a href="#solution" class="nav-link">Solution</a>
+      <a href="#features" class="nav-link">Fonctionnalités</a>
+      <a href="#mobile" class="nav-link">Mobile</a>
+      <a href="#securite" class="nav-link">Sécurité</a>
+      <a href="#contact" class="btn-nav">Demander une démo →</a>
+    </nav>
+  </header>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="container hero-layout">
+      <div class="hero-content">
+        <div class="hero-kicker reveal" aria-label="Disponible sur App Store et Google Play">
+          <span class="kicker-pulse" aria-hidden="true"></span>
+          App Store &amp; Google Play
+        </div>
+
+        <h1 class="hero-title reveal" id="hero-title">
+          Et si votre IA générative<br/>
+          <em>c'était vos collègues&nbsp;?</em>
+        </h1>
+
+        <p class="hero-desc reveal">
+          Une question ? Trouvez <strong>instantanément</strong> les collègues
+          compétents et disponibles. Fini les recherches interminables.
+        </p>
+
+        <div class="hero-cta reveal">
+          <a href="#contact" class="btn-primary">
+            Demander une démo
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#solution" class="btn-ghost">Comment ça marche</a>
+        </div>
+
+        <div class="hero-metrics reveal" role="list" aria-label="Statistiques clés">
+          <div class="metric" role="listitem">
+            <span class="metric-val">2h30</span>
+            <span class="metric-label">perdues / jour à chercher</span>
+          </div>
+          <div class="metric-sep" aria-hidden="true"></div>
+          <div class="metric" role="listitem">
+            <span class="metric-val">70%</span>
+            <span class="metric-label">hésitent à demander</span>
+          </div>
+          <div class="metric-sep" aria-hidden="true"></div>
+          <div class="metric" role="listitem">
+            <span class="metric-val">26k€</span>
+            <span class="metric-label">coût annuel / sénior</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="phone-frame">
+          <div class="phone-status">
+            <span>9:41</span>
+            <div class="phone-status-icons">
+              <svg width="12" height="9" viewBox="0 0 12 9" fill="currentColor"><rect x="0" y="3" width="2" height="6" rx="1" opacity=".4"/><rect x="3" y="2" width="2" height="7" rx="1" opacity=".6"/><rect x="6" y="1" width="2" height="8" rx="1" opacity=".8"/><rect x="9" y="0" width="2" height="9" rx="1"/></svg>
+              <svg width="10" height="9" viewBox="0 0 10 9" fill="none"><path d="M5 2C6.9 2 8.6 2.8 9.8 4.1L8.4 5.5C7.5 4.6 6.3 4 5 4S2.5 4.6 1.6 5.5L.2 4.1C1.4 2.8 3.1 2 5 2z" fill="currentColor" opacity=".4"/><path d="M5 5C6 5 6.9 5.4 7.5 6.1L6.1 7.5C5.8 7.2 5.4 7 5 7S4.2 7.2 3.9 7.5L2.5 6.1C3.1 5.4 4 5 5 5z" fill="currentColor" opacity=".7"/><circle cx="5" cy="9" r="1" fill="currentColor"/></svg>
+              <svg width="12" height="7" viewBox="0 0 12 7" fill="currentColor"><rect x="0" y="0" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1" fill="none"/><rect x="1" y="1" width="7" height="5" rx=".75" fill="currentColor"/><path d="M11 2.5v2c.6-.2 1-.8 1-1S11.6 2.7 11 2.5z"/></svg>
+            </div>
+          </div>
+          <div class="phone-screen">
+            <div class="app-header">
+              <div class="app-avatar-sm">IH</div>
+              <span class="app-title">AskWe</span>
+              <div class="app-notif">3</div>
+            </div>
+            <div class="app-search-bar">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="5.5" cy="5.5" r="4" stroke="currentColor" stroke-width="1.3"/><path d="M9 9l2.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <span>Rechercher une expertise…</span>
+            </div>
+            <div class="app-chips">
+              <span class="chip chip--active">Data &amp; BI</span>
+              <span class="chip">Compliance</span>
+              <span class="chip">IT &amp; Dev</span>
+              <span class="chip">Finance</span>
+            </div>
+            <div class="app-profiles">
+              <div class="profile-row anim-delay-1">
+                <div class="p-dot p-dot--green"></div>
+                <div class="p-avatar" style="--c:#7C3AED">KB</div>
+                <div class="p-info">
+                  <strong>Kenzo Bartolli</strong>
+                  <span>Financial Analyst</span>
+                </div>
+                <div class="p-stars">★★★★</div>
+              </div>
+              <div class="profile-row anim-delay-2">
+                <div class="p-dot p-dot--green"></div>
+                <div class="p-avatar" style="--c:#BE185D">SG</div>
+                <div class="p-info">
+                  <strong>Sandra Garnier</strong>
+                  <span>Investment Banker</span>
+                </div>
+                <div class="p-stars">★★★★★</div>
+              </div>
+              <div class="profile-row anim-delay-3">
+                <div class="p-dot p-dot--amber"></div>
+                <div class="p-avatar" style="--c:#0369A1">WD</div>
+                <div class="p-info">
+                  <strong>Warren Daniel</strong>
+                  <span>Trader</span>
+                </div>
+                <div class="p-stars">★★★★</div>
+              </div>
+              <div class="profile-row anim-delay-4">
+                <div class="p-dot p-dot--green"></div>
+                <div class="p-avatar" style="--c:#047857">SH</div>
+                <div class="p-info">
+                  <strong>Sophie Hull</strong>
+                  <span>Risk Manager</span>
+                </div>
+                <div class="p-stars">★★★★★</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-home-bar"></div>
+        </div>
+        <!-- floating badges -->
+        <div class="float-badge float-badge--tl">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" fill="#10B981" opacity=".2"/><path d="M4 7l2 2 4-4" stroke="#10B981" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Disponible maintenant
+        </div>
+        <div class="float-badge float-badge--br">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.6 3.3 3.6.5-2.6 2.5.6 3.6L7 9.1 3.8 11l.6-3.6L1.8 4.8l3.6-.5L7 1z" fill="#F59E0B"/></svg>
+          Expert vérifié
+        </div>
+      </div>
+    </div>
+
+    <a href="#probleme" class="scroll-hint reveal" aria-label="Défiler vers la section suivante">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1" opacity=".3"/><path d="M7 9l3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <!-- ═══ TRUST BAR ═══ -->
+  <div class="trust-bar" aria-label="Partenaires et labels">
+    <div class="container trust-inner">
+      <span class="trust-label">Soutenu par</span>
+      <div class="trust-logos" role="list">
+        <span role="listitem" class="trust-logo">BPI France</span>
+        <span class="trust-sep" aria-hidden="true">·</span>
+        <span role="listitem" class="trust-logo">French Tech</span>
+        <span class="trust-sep" aria-hidden="true">·</span>
+        <span role="listitem" class="trust-logo">ExpertCyber</span>
+        <span class="trust-sep" aria-hidden="true">·</span>
+        <span role="listitem" class="trust-logo">France Cybersecurity</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PROBLÈME ═══ -->
+  <section class="section problems" id="probleme" aria-labelledby="problem-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">Problème</div>
+        <h2 class="section-title" id="problem-title">
+          Des collaborateurs qui<br/><em>ne collaborent pas</em>
+        </h2>
+        <p class="section-sub">8 à 15 outils utilisés quotidiennement par un cadre. Pourtant, la vraie connaissance reste inaccessible.</p>
+      </div>
+
+      <div class="problems-grid">
+        <article class="problem-card reveal" tabindex="0">
+          <div class="problem-ring" role="img" aria-label="70%">
+            <svg viewBox="0 0 80 80" class="ring-svg" aria-hidden="true">
+              <circle cx="40" cy="40" r="34" class="ring-track"/>
+              <circle cx="40" cy="40" r="34" class="ring-fill" style="--pct:70"/>
+            </svg>
+            <span class="problem-pct">0%</span>
+          </div>
+          <h3>Peur de déranger</h3>
+          <p>Les collaborateurs hésitent à demander de l'aide par crainte d'interrompre leurs collègues.</p>
+          <div class="problem-source">Harvard Business Review (2023)</div>
+        </article>
+        <article class="problem-card reveal" tabindex="0">
+          <div class="problem-ring" role="img" aria-label="70%">
+            <svg viewBox="0 0 80 80" class="ring-svg" aria-hidden="true">
+              <circle cx="40" cy="40" r="34" class="ring-track"/>
+              <circle cx="40" cy="40" r="34" class="ring-fill" style="--pct:70"/>
+            </svg>
+            <span class="problem-pct">0%</span>
+          </div>
+          <h3>Travail en silos</h3>
+          <p>Les équipes ne se mélangent pas. Les expertises restent enfermées dans des départements isolés.</p>
+          <div class="problem-source">Deloitte (2021)</div>
+        </article>
+        <article class="problem-card reveal" tabindex="0">
+          <div class="problem-ring" role="img" aria-label="70%">
+            <svg viewBox="0 0 80 80" class="ring-svg" aria-hidden="true">
+              <circle cx="40" cy="40" r="34" class="ring-track"/>
+              <circle cx="40" cy="40" r="34" class="ring-fill" style="--pct:70"/>
+            </svg>
+            <span class="problem-pct">0%</span>
+          </div>
+          <h3>Outils sous-utilisés</h3>
+          <p>Performances non exploitées faute de partage de connaissances entre collègues.</p>
+          <div class="problem-source">Gartner (2022)</div>
+        </article>
+      </div>
+
+      <div class="cost-banner reveal" role="region" aria-label="Coûts estimés">
+        <div class="cost-item">
+          <span class="cost-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.4"/><path d="M10 6v4l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <strong>2h30 / jour</strong>
+            <span>perdues à chercher une information — soit 30% du temps de travail</span>
+          </div>
+        </div>
+        <div class="cost-divider" aria-hidden="true"></div>
+        <div class="cost-item">
+          <span class="cost-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 4V3M13 4V3M3 8h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <strong>15 600€ — 26 208€</strong>
+            <span>coût annuel estimé par collaborateur (junior à sénior)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SOLUTION / HOW IT WORKS ═══ -->
+  <section class="section solution" id="solution" aria-labelledby="solution-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">Solution</div>
+        <h2 class="section-title" id="solution-title">
+          Comment ça marche&nbsp;?
+        </h2>
+        <p class="section-sub">Un processus en 3 étapes pour connecter les bonnes personnes au bon moment.</p>
+      </div>
+
+      <div class="steps-track">
+        <div class="step reveal" tabindex="0">
+          <div class="step-num" aria-hidden="true">01</div>
+          <div class="step-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="11" cy="7" r="4"/><path d="M3 19c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <h3>Rejoignez votre communauté</h3>
+          <p>Rejoignez le channel de votre communauté d'expertise. Renseignez vos compétences et votre disponibilité.</p>
+        </div>
+        <div class="step-connector" aria-hidden="true">
+          <svg width="32" height="16" viewBox="0 0 32 16" fill="none"><path d="M0 8h28M24 4l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="step reveal" tabindex="0">
+          <div class="step-num" aria-hidden="true">02</div>
+          <div class="step-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5l3.5 3.5"/></svg>
+          </div>
+          <h3>Choisissez un expert</h3>
+          <p>Filtrez par expertise, niveau et disponibilité. L'IA vous suggère les profils les plus pertinents.</p>
+        </div>
+        <div class="step-connector" aria-hidden="true">
+          <svg width="32" height="16" viewBox="0 0 32 16" fill="none"><path d="M0 8h28M24 4l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="step reveal" tabindex="0">
+          <div class="step-num" aria-hidden="true">03</div>
+          <div class="step-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Contactez — ailleurs</h3>
+          <p>Contactez directement via le canal préféré de votre collègue : Slack, Teams, mail, WhatsApp…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FEATURES ═══ -->
+  <section class="section features" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">Fonctionnalités</div>
+        <h2 class="section-title" id="features-title">
+          Tout ce dont vous avez<br/><em>besoin, et rien de plus</em>
+        </h2>
+      </div>
+
+      <div class="features-bento">
+        <!-- Wide card -->
+        <article class="feat-card feat-card--wide reveal" tabindex="0">
+          <div class="feat-card-content">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M9.5 3H3a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9.5M9.5 3L19 3M9.5 3v6.5H16M16 3v6.5"/><path d="M6 12h5M6 15h8"/></svg>
+            </div>
+            <h3>Profils transparents &amp; complets</h3>
+            <p>Chaque collaborateur expose ses expertises, sa disponibilité et ses canaux de contact. Une transparence qui encourage les échanges sans crainte du jugement.</p>
+          </div>
+          <div class="feat-card-visual" aria-hidden="true">
+            <div class="mini-profile">
+              <div class="mini-avatar">SG</div>
+              <div class="mini-info">
+                <strong>Sandra Garnier</strong>
+                <span>Data, Reporting &amp; BI</span>
+              </div>
+              <div class="mini-status">
+                <span class="dot-green"></span>
+                <span>Disponible</span>
+              </div>
+            </div>
+            <div class="mini-skills">
+              <span class="skill-tag">Power BI</span>
+              <span class="skill-tag">Tableau</span>
+              <span class="skill-tag">SQL</span>
+              <span class="skill-tag">Python</span>
+            </div>
+            <div class="mini-contact-bar">
+              <div class="mini-channel">✉</div>
+              <div class="mini-channel">in</div>
+              <div class="mini-channel">Sl</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="feat-card reveal" tabindex="0">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M8 11l2 2 4-4"/></svg>
+          </div>
+          <h3>Double disponibilité</h3>
+          <p>Disponibilité des équipes &amp; disponibilité personnelle. Si les deux sont au vert, aucun risque de déranger.</p>
+        </article>
+
+        <article class="feat-card reveal" tabindex="0">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Recherche par IA</h3>
+          <p>Décrivez la personne avec vos propres mots. L'IA retrouve les profils pertinents même avec peu d'informations.</p>
+        </article>
+
+        <article class="feat-card reveal" tabindex="0">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="12" y="3" width="7" height="7" rx="1"/><rect x="3" y="12" width="7" height="7" rx="1"/><rect x="12" y="12" width="7" height="7" rx="1"/></svg>
+          </div>
+          <h3>Dashboards personnalisables</h3>
+          <p>Gains de productivité quantifiés, bonus mérités, contribution individuelle visible et valorisée.</p>
+        </article>
+
+        <article class="feat-card reveal" tabindex="0">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Confidentialité par design</h3>
+          <p>Échangez par SMS sans révéler votre numéro. Les conversations restent sur vos outils habituels.</p>
+        </article>
+
+        <!-- Wide card -->
+        <article class="feat-card feat-card--wide feat-card--dark reveal" tabindex="0">
+          <div class="feat-card-content">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="11" cy="11" r="2"/><path d="M11 4v2M11 16v2M4 11h2M16 11h2M6.34 6.34l1.42 1.42M14.24 14.24l1.42 1.42M6.34 15.66l1.42-1.42M14.24 7.76l1.42-1.42"/></svg>
+            </div>
+            <h3>Thèmes entièrement personnalisables</h3>
+            <p>Les expertises et compétences s'adaptent à votre secteur. Data, Finance, RH, IT — AskWe s'adapte à votre réalité métier.</p>
+          </div>
+          <div class="feat-card-visual feat-card-visual--themes" aria-hidden="true">
+            <div class="theme-chip theme-chip--a">Compliance &amp; Risk</div>
+            <div class="theme-chip theme-chip--b">Capital Markets</div>
+            <div class="theme-chip theme-chip--c">Data &amp; BI</div>
+            <div class="theme-chip theme-chip--d">Core Banking</div>
+            <div class="theme-chip theme-chip--e">Digital CRM</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GAINS ═══ -->
+  <section class="section gains" id="gains" aria-labelledby="gains-title">
+    <div class="container gains-layout">
+      <div class="gains-text reveal">
+        <div class="eyebrow">Vos gains</div>
+        <h2 class="section-title" id="gains-title">
+          Time is money.<br/><em>Prenez-le au sérieux.</em>
+        </h2>
+        <p>Avec AskWe, chaque minute retrouvée se traduit directement en valeur business et en bien-être collaborateur.</p>
+
+        <div class="gains-quote reveal">
+          <p>"Sociabiliser quand on n'a pas le temps devient le nouveau moteur de la productivité."</p>
+        </div>
+      </div>
+
+      <div class="gains-cards">
+        <div class="gain-card gain-card--primary reveal" tabindex="0">
+          <div class="gain-val">30%</div>
+          <p>du temps de travail perdu en recherche d'informations, chaque jour</p>
+        </div>
+        <div class="gain-card reveal" tabindex="0">
+          <div class="gain-val gain-val--accent">15 600€</div>
+          <p>économisés par an pour un profil junior (45k€ de salaire)</p>
+        </div>
+        <div class="gain-card reveal" tabindex="0">
+          <div class="gain-val gain-val--accent">26 208€</div>
+          <p>économisés par an pour un profil sénior (70k€ de salaire)</p>
+        </div>
+        <div class="gain-card gain-card--highlight reveal" tabindex="0">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9 1.2 6.8L12 18l-6.2 3-.2-6.8L1.1 9.3l6.9-1L12 2z"/></svg>
+          <p>Meilleure reconnaissance, motivation accrue, moins de frustration au travail</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MOBILE ═══ -->
+  <section class="section mobile-section" id="mobile" aria-labelledby="mobile-title">
+    <div class="container mobile-layout">
+      <div class="mobile-phones reveal" aria-hidden="true">
+        <div class="phones-cluster">
+          <div class="phone-mini phone-mini--back">
+            <div class="pmini-bar"></div>
+            <div class="pmini-row">
+              <div class="pmini-dot pmini-dot--g"></div>
+              <div class="pmini-chip">Databases tools</div>
+            </div>
+            <div class="pmini-row">
+              <div class="pmini-dot pmini-dot--g"></div>
+              <div class="pmini-chip pmini-chip--b">Data visualization</div>
+            </div>
+            <div class="pmini-row">
+              <div class="pmini-dot pmini-dot--a"></div>
+              <div class="pmini-chip pmini-chip--o">AI &amp; ML</div>
+            </div>
+          </div>
+          <div class="phone-mini phone-mini--front">
+            <div class="pmini-bar"></div>
+            <div class="pmini-profile-header">
+              <div class="pmini-avatar">KB</div>
+              <div>
+                <strong>Kenzo Bartolli</strong>
+                <span>Data Analyst</span>
+              </div>
+              <div class="pmini-dot pmini-dot--g"></div>
+            </div>
+            <div class="pmini-skills-list">
+              <div class="pmini-skill-row">
+                <span>Web development</span>
+                <span class="pmini-stars">★★★★★</span>
+              </div>
+              <div class="pmini-skill-row">
+                <span>AI &amp; ML</span>
+                <span class="pmini-stars">★★★★</span>
+              </div>
+              <div class="pmini-skill-row">
+                <span>Data visualization</span>
+                <span class="pmini-stars">★★★★★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mobile-text reveal">
+        <div class="eyebrow">Application mobile</div>
+        <h2 class="section-title" id="mobile-title">
+          Votre intelligence collective<br/><em>dans votre poche</em>
+        </h2>
+        <p>Disponible sur App Store &amp; Google Play. La même puissance, optimisée pour mobile.</p>
+
+        <ul class="mobile-features" role="list">
+          <li role="listitem">
+            <span class="mf-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1z"/></svg>
+            </span>
+            <span>Filtres par expertise, disponibilité et niveau</span>
+          </li>
+          <li role="listitem">
+            <span class="mf-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="7"/><path d="M5 8l2 2 4-4"/></svg>
+            </span>
+            <span>Contact direct sur le canal préféré du collègue</span>
+          </li>
+          <li role="listitem">
+            <span class="mf-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" transform="scale(0.67)"/></svg>
+            </span>
+            <span>SMS anonymisé sans révéler votre numéro</span>
+          </li>
+          <li role="listitem">
+            <span class="mf-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M11 14H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h4l3 3v8a1 1 0 0 1-1 1zM9 2v3h3M6 8h4M6 11h3"/></svg>
+            </span>
+            <span>Favoris avec notes personnelles privées</span>
+          </li>
+        </ul>
+
+        <div class="store-buttons">
+          <a href="#contact" class="store-btn" aria-label="Télécharger sur l'App Store">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 1.5C4.86 1.5 1.5 4.86 1.5 9s3.36 7.5 7.5 7.5 7.5-3.36 7.5-7.5S13.14 1.5 9 1.5zm.75 11.63v.62c0 .41-.34.75-.75.75s-.75-.34-.75-.75v-.62A4.5 4.5 0 0 1 4.5 8.5h9a4.5 4.5 0 0 1-3.75 4.63z" fill="currentColor" opacity=".9"/></svg>
+            App Store
+          </a>
+          <a href="#contact" class="store-btn" aria-label="Télécharger sur Google Play">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.6 1.2L10.2 9l-7.6 7.8A1 1 0 0 1 1.5 16V2a1 1 0 0 1 1.1-.8zM11.4 10.2l2.1 2.1-8.7 5-2.2-2.2 8.8-4.9zM16.1 8.1c.5.3.9.8.9 1.4s-.4 1.1-.9 1.4l-1.6.9-2.3-2.3 2.3-2.3 1.6.9zM4.8.7l8.7 5-2.1 2.1-8.8-4.9L4.8.7z" fill="currentColor" opacity=".9"/></svg>
+            Google Play
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COMPARE ═══ -->
+  <section class="section compare" id="compare" aria-labelledby="compare-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">Comparaison</div>
+        <h2 class="section-title" id="compare-title">Sans AskWe <em>vs</em> Avec AskWe</h2>
+      </div>
+
+      <div class="compare-grid reveal">
+        <div class="compare-col compare-col--bad" role="region" aria-label="Sans AskWe">
+          <div class="compare-col-header">
+            <span class="compare-badge compare-badge--bad">Sans AskWe</span>
+          </div>
+          <ul class="compare-list" role="list">
+            <li role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Notifications en surcharge
+            </li>
+            <li role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Communication dispersée
+            </li>
+            <li role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Manque de réactivité
+            </li>
+            <li role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Expertises invisibles
+            </li>
+            <li role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Identifier la bonne personne est difficile
+            </li>
+          </ul>
+        </div>
+
+        <div class="compare-divider" aria-hidden="true">
+          <div class="compare-divider-line"></div>
+          <span>vs</span>
+          <div class="compare-divider-line"></div>
+        </div>
+
+        <div class="compare-col compare-col--good" role="region" aria-label="Avec AskWe">
+          <div class="compare-col-header">
+            <span class="compare-badge compare-badge--good">Avec AskWe</span>
+          </div>
+          <ul class="compare-list" role="list">
+            <li role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Joignabilité : chacun choisit ses canaux
+            </li>
+            <li role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Transparence sur les expertises
+            </li>
+            <li role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Réactivité garantie à coup sûr
+            </li>
+            <li role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Favoris avec notes personnalisées
+            </li>
+            <li role="listitem">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7l3.5 3.5L12 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Contact direct en gardant le numéro privé
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SÉCURITÉ ═══ -->
+  <section class="section security" id="securite" aria-labelledby="security-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">Sécurité &amp; RGPD</div>
+        <h2 class="section-title" id="security-title">
+          Conçu pour la confiance<br/><em>depuis le premier jour</em>
+        </h2>
+      </div>
+
+      <div class="security-grid">
+        <article class="sec-card reveal" tabindex="0">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 2l7 3v5c0 4.4-3 8.5-7 9.5C6 18.5 3 14.4 3 10V5l7-3z"/></svg>
+          </div>
+          <h3>Labels cybersécurité</h3>
+          <p>Certifié ExpertCyber et France Cybersecurity. Conformité RGPD intégrale.</p>
+        </article>
+        <article class="sec-card reveal" tabindex="0">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3" y="9" width="14" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg>
+          </div>
+          <h3>Hébergement souverain</h3>
+          <p>Option d'hébergement sur vos serveurs propres. Vos données ne quittent jamais votre infrastructure.</p>
+        </article>
+        <article class="sec-card reveal" tabindex="0">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" transform="scale(0.83) translate(1.5 1.5)"/><line x1="4" y1="12" x2="16" y2="12" stroke-dasharray="2 2"/></svg>
+          </div>
+          <h3>Mise en relation uniquement</h3>
+          <p>Aucune conversation privée ne transite par AskWe. Nous facilitons la connexion, c'est tout.</p>
+        </article>
+        <article class="sec-card reveal" tabindex="0">
+          <div class="sec-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l3 2"/></svg>
+          </div>
+          <h3>Déploiement en 2 réunions</h3>
+          <p>Meeting 1 : recueil des besoins &amp; personnalisation. Meeting 2 : validation &amp; communication interne.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-layout">
+      <div class="contact-text reveal">
+        <div class="eyebrow">Démarrer maintenant</div>
+        <h2 class="section-title" id="contact-title">
+          Prêt à libérer<br/><em>l'intelligence collective</em><br/>de votre équipe&nbsp;?
+        </h2>
+        <p>Planifiez une démonstration personnalisée et découvrez comment AskWe s'adapte à votre organisation en moins de 2 semaines.</p>
+
+        <div class="contact-details">
+          <a href="mailto:ihsan.mtir@askwesoftware.com" class="contact-link" aria-label="Envoyer un email à AskWe">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="14" height="9" rx="1"/><path d="M1 4l7 5 7-5"/></svg>
+            ihsan.mtir@askwesoftware.com
+          </a>
+          <a href="tel:+33645206032" class="contact-link" aria-label="Appeler AskWe">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 11.5l-2-2a1 1 0 0 0-1.4 0l-1.2 1.2a9 9 0 0 1-4.5-4.5L6.6 5a1 1 0 0 0 0-1.4L4.5 1.5a1 1 0 0 0-1.4 0L2 2.6C1.3 3.3 1 4.2 1.2 5.1A13 13 0 0 0 10.9 14.8c.9.2 1.8-.1 2.5-.8l1.1-1.1a1 1 0 0 0 0-1.4z"/></svg>
+            +33 6 45 20 60 32
+          </a>
+          <a href="https://www.askwe.fr/" target="_blank" rel="noopener noreferrer" class="contact-link" aria-label="Visiter le site web AskWe">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 1a10.5 10.5 0 0 1 0 14M1 8h14"/></svg>
+            www.askwe.fr
+          </a>
+        </div>
+
+        <a href="https://calendly.com/ihsanmtir/askwe-call" target="_blank" rel="noopener noreferrer" class="btn-outline-light" aria-label="Planifier un appel sur Calendly">
+          Planifier un appel directement →
+        </a>
+      </div>
+
+      <div class="contact-form-wrap reveal">
+        <div class="form-card" role="region" aria-labelledby="form-heading">
+          <h3 id="form-heading">Demander une démo gratuite</h3>
+          <p class="form-sub">Notre équipe vous répond sous 24h.</p>
+          <div id="contactForm">
+            <div class="field-row">
+              <div class="field-group">
+                <label for="f-prenom">Prénom</label>
+                <input type="text" id="f-prenom" placeholder="Marie" autocomplete="given-name"/>
+              </div>
+              <div class="field-group">
+                <label for="f-nom">Nom</label>
+                <input type="text" id="f-nom" placeholder="Dupont" autocomplete="family-name"/>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="f-email">Email professionnel</label>
+              <input type="email" id="f-email" placeholder="marie.dupont@entreprise.com" autocomplete="work email"/>
+            </div>
+            <div class="field-group">
+              <label for="f-entreprise">Entreprise</label>
+              <input type="text" id="f-entreprise" placeholder="Nom de votre entreprise" autocomplete="organization"/>
+            </div>
+            <div class="field-group">
+              <label for="f-message">Votre besoin <span class="optional">(optionnel)</span></label>
+              <textarea id="f-message" rows="3" placeholder="Décrivez brièvement votre contexte…"></textarea>
+            </div>
+            <button type="button" class="btn-primary btn-full" id="submitBtn">
+              <span>Envoyer ma demande</span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div id="formSuccess" class="form-success" role="alert" aria-live="polite" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l5 5 11-9"/></svg>
+            </div>
+            <h4>Message envoyé !</h4>
+            <p>Notre équipe vous contactera sous 24h.</p>
+          </div>
+          <p class="form-note">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="5" width="8" height="6" rx="1"/><path d="M4 5V3.5a2 2 0 0 1 4 0V5"/></svg>
+            Données sécurisées — Conformité RGPD
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo" aria-label="AskWe — Retour en haut">
+          <div class="logo-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M9 1.5C4.86 1.5 1.5 4.86 1.5 9s3.36 7.5 7.5 7.5 7.5-3.36 7.5-7.5S13.14 1.5 9 1.5z" fill="white" opacity=".2"/>
+              <path d="M7 8c0-1.1.9-2 2-2s2 .9 2 2c0 .87-.56 1.6-1.33 1.88V13" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="9" cy="14.5" r=".9" fill="white"/>
+            </svg>
+          </div>
+          <span class="logo-text">AskWe</span>
+        </a>
+        <p>L'intelligence collective de votre entreprise — instantanément accessible.</p>
+        <p class="footer-address">55 rue de la Boétie, 75008 Paris · SIRET 92829710000010</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navigation pied de page">
+        <div class="footer-col">
+          <h4>Produit</h4>
+          <a href="#solution">Comment ça marche</a>
+          <a href="#features">Fonctionnalités</a>
+          <a href="#mobile">Application mobile</a>
+          <a href="#securite">Sécurité &amp; RGPD</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:ihsan.mtir@askwesoftware.com">Email</a>
+          <a href="tel:+33645206032">Téléphone</a>
+          <a href="https://www.askwe.fr/" target="_blank" rel="noopener noreferrer">Site web</a>
+          <a href="https://calendly.com/ihsanmtir/askwe-call" target="_blank" rel="noopener noreferrer">Prendre RDV</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2025 AskWe SAS. Tous droits réservés.</span>
+        <span>Conçu avec intention à Paris 🇫🇷</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
